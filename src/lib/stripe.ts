@@ -1,9 +1,13 @@
 import Stripe from 'stripe';
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2024-12-18.acacia' as any,
-  appInfo: {
-    name: 'LinkedAI',
-    version: '0.1.0',
-  },
-});
+const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
+
+export const stripe = stripeSecretKey 
+  ? new Stripe(stripeSecretKey, {
+      apiVersion: '2024-12-18.acacia' as any,
+      appInfo: {
+        name: 'LinkedAI',
+        version: '0.1.0',
+      },
+    })
+  : null;

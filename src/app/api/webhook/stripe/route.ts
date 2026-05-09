@@ -15,6 +15,10 @@ export async function POST(req: Request) {
   const body = await req.text();
   const signature = (await headers()).get('Stripe-Signature') as string;
 
+  if (!stripe) {
+    return new NextResponse('Stripe not configured', { status: 500 });
+  }
+
   let event;
 
   try {
@@ -30,6 +34,10 @@ export async function POST(req: Request) {
   const session = event.data.object as any;
 
   if (event.type === 'checkout.session.completed') {
+    if (!stripe) {
+      return new NextResponse('Stripe not configured', { status: 500 });
+    }
+
     const userId = session.metadata.userId;
     const priceId = session.line_items?.data[0]?.price.id || session.amount_total === 900 ? process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_BASIC : process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_PRO;
     

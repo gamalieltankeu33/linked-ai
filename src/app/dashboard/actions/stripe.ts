@@ -12,6 +12,10 @@ export async function createCheckoutSession(priceId: string) {
     throw new Error('Utilisateur non connecté')
   }
 
+  if (!stripe) {
+    throw new Error('Stripe n\'est pas configuré. Veuillez ajouter les clés API.')
+  }
+
   const session = await stripe.checkout.sessions.create({
     line_items: [
       {
